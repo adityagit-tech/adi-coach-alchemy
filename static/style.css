@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+:root {
+    --bg-dark: #0f172a;
+    --card-dark: #1e293b;
+    --primary-dark: #818cf8;
+    --gold-dark: #facc15;
+    --text-dark: #e2e8f0;
+    --text-muted-dark: #94a3b8;
+    --border-dark: #334155;
+    --success-dark: #4ade80;
+    --danger-dark: #f87171;
+
+    --bg-light: #f1f5f9;
+    --card-light: #ffffff;
+    --primary-light: #6366f1;
+    --gold-light: #eab308;
+    --text-light: #0f172a;
+    --text-muted-light: #475569;
+    --border-light: #cbd5e1;
+    --success-light: #22c55e;
+    --danger-light: #ef4444;
+}
+
+[data-theme="dark"] {
+    --bg: var(--bg-dark);
+    --card: var(--card-dark);
+    --primary: var(--primary-dark);
+    --gold: var(--gold-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --success: var(--success-dark);
+    --danger: var(--danger-dark);
+}
+
+[data-theme="light"] {
+    --bg: var(--bg-light);
+    --card: var(--card-light);
+    --primary: var(--primary-light);
+    --gold: var(--gold-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --border: var(--border-light);
+    --success: var(--success-light);
+    --danger: var(--danger-light);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.logo h1 span {
+    color: var(--primary);
+}
+
+.logo p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#themeToggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+main {
+    padding: 1rem 2rem;
+}
+
+.tabs {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-link.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+#kpi h2, .tab-content h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card);
+    border-left: 5px solid var(--primary);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+.card span {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+}
+
+.card label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.card .status-positive { color: var(--success); }
+.card .status-negative { color: var(--danger); }
+
+.chart-container {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+}
+
+input[type="text"], input[type="email"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button, .primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+button:hover, .primary-btn:hover {
+    opacity: 0.9;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+.offer-component.full-width {
+    grid-column: 1 / -1;
+}
+.value-stack-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.value-stack-item input { margin-bottom: 0; }
+.value-stack-item button { background: var(--danger); padding: 0.5rem; }
+
+.ai-result {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    font-family: monospace;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.lead-machine-grid, .automation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+.add-lead-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.add-lead-form button {
+    grid-column: 1 / -1;
+}
+.lead-table-container {
+    overflow-x: auto;
+}
+#leadsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+#leadsTable th, #leadsTable td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+#leadsTable th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.sequence-list ul {
+    list-style: none;
+    padding: 0;
+}
+.sequence-list li {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    border-left: 3px solid var(--border);
+}
+.sequence-list li.active {
+    border-left: 3px solid var(--primary);
+}
+.message-template {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}

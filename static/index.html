@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI Coach Alchemy – Business Sales Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1><span>ADI</span> Coach Alchemy</h1>
+            <p>Your Automated Business Sales Machine</p>
+        </div>
+        <div class="controls">
+            <select id="projectSelector" onchange="loadProjectData(this.value)"></select>
+            <button id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <nav class="tabs">
+            <button class="tab-link active" onclick="openTab(event, 'Dashboard')">🚀 Dashboard</button>
+            <button class="tab-link" onclick="openTab(event, 'Offer')">💎 Offer Alchemist</button>
+            <button class="tab-link" onclick="openTab(event, 'Leads')">🎯 Lead Machine</button>
+            <button class="tab-link" onclick="openTab(event, 'Automation')">🤖 WhatsApp Automation</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="Dashboard" class="tab-content" style="display: block;">
+            <section id="kpi">
+                <h2>₹1 Cr Sprint Live KPIs</h2>
+                <div class="cards">
+                    <div class="card"><span id="leadsGenerated">0</span><label>Leads Generated</label></div>
+                    <div class="card"><span id="clientsAcquired">0</span><label>Clients Acquired</label></div>
+                    <div class="card"><span id="totalRevenue">₹0</span><label>Total Revenue</label></div>
+                    <div class="card"><span id="clientsRemaining">--</span><label>Clients to ₹1 Cr</label></div>
+                    <div class="card"><span id="cfaStatus" class="status-negative">Negative</span><label>Client-Financed Acq.</label></div>
+                </div>
+            </section>
+            <section class="chart-container">
+                <h3>Revenue vs Ad Spend</h3>
+                <canvas id="revenueChart"></canvas>
+            </section>
+        </div>
+
+        <!-- Offer Alchemist Tab -->
+        <div id="Offer" class="tab-content">
+            <h2>💎 Grand Slam Offer Alchemist</h2>
+            <div class="offer-grid">
+                <div class="offer-component">
+                    <label for="offerName">Offer Name (M.A.G.I.C. Formula)</label>
+                    <input type="text" id="offerName" placeholder="e.g., Free 6-Week Client Acquisition Challenge">
+                </div>
+                <div class="offer-component">
+                    <label for="dreamOutcome">Dream Outcome</label>
+                    <textarea id="dreamOutcome" placeholder="Describe the ultimate transformation..."></textarea>
+                </div>
+                <div class="offer-component">
+                    <label for="urgency">Urgency</label>
+                    <input type="text" id="urgency" placeholder="e.g., Next cohort starts Monday...">
+                </div>
+                 <div class="offer-component">
+                    <label for="scarcity">Scarcity</label>
+                    <input type="text" id="scarcity" placeholder="e.g., Only 10 spots per month...">
+                </div>
+                <div class="offer-component full-width">
+                    <label for="guarantee">The "No-Brainer" Guarantee</label>
+                    <textarea id="guarantee" placeholder="e.g., If you don't make your investment back, I work for free..."></textarea>
+                </div>
+                <div class="offer-component full-width">
+                    <h3>Value Stack (Bonuses)</h3>
+                    <div id="valueStackContainer"></div>
+                    <button onclick="addValueStackItem()">+ Add Bonus</button>
+                </div>
+            </div>
+            <button class="primary-btn" onclick="saveOffer()">Save Offer</button>
+            <hr>
+            <section id="aiOfferGenerator">
+                <h3>🤖 AI Offer Assistant</h3>
+                <p>Describe your expertise and target audience. The AI will generate a complete Grand Slam Offer structure.</p>
+                <textarea id="knowledgeDump" placeholder="My expertise is helping... My target audience is..."></textarea>
+                <button class="primary-btn" onclick="generateOfferFromAI()">Generate with AI</button>
+                <div class="ai-result" id="offerResult"></div>
+            </section>
+        </div>
+
+        <!-- Lead Machine Tab -->
+        <div id="Leads" class="tab-content">
+            <h2>🎯 Lead Machine (The Core Four)</h2>
+            <div class="lead-machine-grid">
+                <div class="lead-channel">
+                    <h3>Warm & Cold Outreach</h3>
+                    <div class="add-lead-form">
+                        <input type="text" id="leadName" placeholder="Lead Name">
+                        <input type="text" id="leadPhone" placeholder="Lead Phone (+91...)">
+                        <input type="email" id="leadEmail" placeholder="Lead Email (Optional)">
+                        <select id="leadPainPoint"></select>
+                        <button onclick="addNewLead()">Add Lead</button>
+                    </div>
+                    <div class="lead-table-container">
+                        <table id="leadsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Pain Point</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="lead-channel">
+                    <h3>Content & Paid Ads</h3>
+                    <p>Use the AI to generate ideas for your content and ads.</p>
+                    <button onclick="generateLeadMagnetsFromAI()">Generate Lead Magnet Ideas</button>
+                    <div class="ai-result" id="leadMagnetResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Automation Tab -->
+        <div id="Automation" class="tab-content">
+            <h2>🤖 WhatsApp Automation Engine</h2>
+            <div class="automation-grid">
+                <div class="sequence-list">
+                    <h3>Nurture Sequences</h3>
+                    <ul id="sequenceList"></ul>
+                    <button onclick="generateSequenceFromAI()">+ Generate New Sequence with AI</button>
+                </div>
+                <div class="sequence-editor">
+                    <h3>Sequence Editor</h3>
+                    <input type="text" id="sequenceName" placeholder="Sequence Name">
+                    <input type="text" id="sequencePainPoint" placeholder="Target Pain Point">
+                    <div id="messageEditorContainer"></div>
+                    <button onclick="addMessageTemplate()">+ Add Day</button>
+                    <hr>
+                    <button class="primary-btn" onclick="saveSequence()">Save Sequence</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
